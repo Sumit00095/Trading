@@ -1,5 +1,5 @@
 require("dotenv").config();
-
+const authRoutes = require("./routes/auth");
 const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
@@ -215,3 +215,6 @@ app.listen(PORT, () => {
   mongoose.connect(uri);
   console.log("DB started!");
 });
+app.use(cors());
+app.use(bodyParser.json());
+app.use("/", authRoutes);
