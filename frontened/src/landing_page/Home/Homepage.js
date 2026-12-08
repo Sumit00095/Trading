@@ -11,12 +11,14 @@ import Footer from "../Footer";
 function Homepage() {
     return ( 
         <>
+        <div className="home-cards-wrapper">
         <Hero />
         <Award />
         <Stats />
         <Pricing/>
         <Education  />
         <Openaccount />
+        </div>
       
 
         </>

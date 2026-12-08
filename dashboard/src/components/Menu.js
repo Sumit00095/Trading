@@ -1,98 +1,102 @@
-import React, { useState } from "react";
-
-import { Link } from "react-router-dom";
+import React, { useContext, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import GeneralContext from "./GeneralContext";
+import { LANDING_URL } from "../api";
 
 const Menu = () => {
-  const [selectedMenu, setSelectedMenu] = useState(0);
+  const location = useLocation();
+  const { user, funds } = useContext(GeneralContext);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
-  const handleMenuClick = (index) => {
-    setSelectedMenu(index);
+  const displayName = user?.name || "Trader";
+  const initials = displayName
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = `${LANDING_URL}/login`;
   };
 
-  const handleProfileClick = (index) => {
-    setIsProfileDropdownOpen(!isProfileDropdownOpen);
-  };
-
-  const menuClass = "menu";
-  const activeMenuClass = "menu selected";
+  const navItems = [
+    { label: "Dashboard", path: "/" },
+    { label: "Orders", path: "/orders" },
+    { label: "Holdings", path: "/holdings" },
+    { label: "Positions", path: "/positions" },
+    { label: "Funds", path: "/funds" },
+    { label: "Apps", path: "/apps" },
+  ];
 
   return (
     <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} />
+      <Link to="/">
+        <img src="/logo.svg" alt="Kite" style={{ width: "36px" }} />
+      </Link>
       <div className="menus">
         <ul>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/"
-              onClick={() => handleMenuClick(0)}
-            >
-              <p className={selectedMenu === 0 ? activeMenuClass : menuClass}>
-                Dashboard
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/orders"
-              onClick={() => handleMenuClick(1)}
-            >
-              <p className={selectedMenu === 1 ? activeMenuClass : menuClass}>
-                Orders
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/holdings"
-              onClick={() => handleMenuClick(2)}
-            >
-              <p className={selectedMenu === 2 ? activeMenuClass : menuClass}>
-                Holdings
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/positions"
-              onClick={() => handleMenuClick(3)}
-            >
-              <p className={selectedMenu === 3 ? activeMenuClass : menuClass}>
-                Positions
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="funds"
-              onClick={() => handleMenuClick(4)}
-            >
-              <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>
-                Funds
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/apps"
-              onClick={() => handleMenuClick(6)}
-            >
-              <p className={selectedMenu === 6 ? activeMenuClass : menuClass}>
-                Apps
-              </p>
-            </Link>
-          </li>
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <li key={item.path}>
+                <Link style={{ textDecoration: "none" }} to={item.path}>
+                  <p className={isActive ? "menu selected" : "menu"}>{item.label}</p>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div
+          className="profile-wrapper"
+          style={{ position: "relative" }}
+        >
+          <div
+            className="profile"
+            onClick={() => setIsProfileDropdownOpen((o) => !o)}
+          >
+            <div className="avatar">{initials || "ZU"}</div>
+            <p className="username">{displayName.split(" ")[0].toUpperCase()}</p>
+          </div>
+
+          {isProfileDropdownOpen && (
+            <div className="profile-dropdown">
+              <div className="profile-dropdown-header">
+                <strong>{displayName}</strong>
+                <small>{user?.email || "demo@zerodha.local"}</small>
+              </div>
+              <div className="profile-dropdown-meta">
+                <span>Available Margin</span>
+                <strong>
+                  ₹{Number(funds?.availableMargin || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                </strong>
+              </div>
+              <a
+                href={LANDING_URL}
+                className="profile-dropdown-item"
+                onClick={() => setIsProfileDropdownOpen(false)}
+              >
+                Zerodha Home
+              </a>
+              <Link
+                to="/funds"
+                className="profile-dropdown-item"
+                onClick={() => setIsProfileDropdownOpen(false)}
+              >
+                Manage Funds
+              </Link>
+              <button
+                type="button"
+                className="profile-dropdown-item logout-btn"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -1,0 +1,196 @@
+{
+  "users": [
+    {
+      "_id": "1296985a34a3121a1ab88e9b",
+      "name": "Demo Trader",
+      "email": "demo@zerodha.local",
+      "password": "$2b$10$nvJuNywX4.6H8Qqwft7hJupQo0KTnsKWAmHB.idBNFI93k6Zx5ZnG",
+      "funds": {
+        "availableMargin": 100000,
+        "usedMargin": 0,
+        "openingBalance": 100000,
+        "payin": 100000
+      },
+      "createdAt": "2026-12-07T03:53:05.317Z"
+    }
+  ],
+  "holdings": [
+    {
+      "_id": "7ce1d3b75ea5f76d2e2622e2",
+      "name": "BHARTIARTL",
+      "qty": 2,
+      "avg": 538.05,
+      "price": 541.15,
+      "net": "+0.58%",
+      "day": "+2.99%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "a34c34234ae264af8cbef571",
+      "name": "HDFCBANK",
+      "qty": 2,
+      "avg": 1383.4,
+      "price": 1522.35,
+      "net": "+10.04%",
+      "day": "+0.11%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "80faf36b55a1710e2e6be0aa",
+      "name": "HINDUNILVR",
+      "qty": 1,
+      "avg": 2335.85,
+      "price": 2417.4,
+      "net": "+3.49%",
+      "day": "+0.21%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "1980cec68118e11bba4fdbbf",
+      "name": "INFY",
+      "qty": 1,
+      "avg": 1350.5,
+      "price": 1555.45,
+      "net": "+15.18%",
+      "day": "-1.60%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "035f9ff5e98b22c6dcb03ec1",
+      "name": "ITC",
+      "qty": 5,
+      "avg": 202,
+      "price": 207.9,
+      "net": "+2.92%",
+      "day": "+0.80%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "6cbb31dfeee6969d99026f08",
+      "name": "KPITTECH",
+      "qty": 5,
+      "avg": 250.3,
+      "price": 266.45,
+      "net": "+6.45%",
+      "day": "+3.54%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "a350e7c01928d43dfbcb8a92",
+      "name": "M&M",
+      "qty": 2,
+      "avg": 809.9,
+      "price": 779.8,
+      "net": "-3.72%",
+      "day": "-0.01%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "3a19db05f40fbc2331d9bdef",
+      "name": "RELIANCE",
+      "qty": 1,
+      "avg": 2193.7,
+      "price": 2112.4,
+      "net": "-3.71%",
+      "day": "+1.44%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "cb0fc6ed88974f9cf9756450",
+      "name": "SBIN",
+      "qty": 4,
+      "avg": 324.35,
+      "price": 430.2,
+      "net": "+32.63%",
+      "day": "-0.34%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "52b7efbb31a35e972a95ecee",
+      "name": "SGBMAY29",
+      "qty": 2,
+      "avg": 4727,
+      "price": 4719,
+      "net": "-0.17%",
+      "day": "+0.15%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "e799173d1f3bec09b7f231a7",
+      "name": "TATAPOWER",
+      "qty": 5,
+      "avg": 104.2,
+      "price": 124.15,
+      "net": "+19.15%",
+      "day": "-0.24%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "47fe8f15e3ae635ddffaff26",
+      "name": "TCS",
+      "qty": 1,
+      "avg": 3041.7,
+      "price": 3194.8,
+      "net": "+5.03%",
+      "day": "-0.25%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "c0c44353abec1599a07c702c",
+      "name": "WIPRO",
+      "qty": 4,
+      "avg": 489.3,
+      "price": 577.75,
+      "net": "+18.08%",
+      "day": "+0.32%",
+      "isLoss": false,
+      "userId": "1296985a34a3121a1ab88e9b"
+    }
+  ],
+  "positions": [
+    {
+      "_id": "798cb4373fe56bc2264fb9ec",
+      "product": "CNC",
+      "name": "EVEREADY",
+      "qty": 2,
+      "avg": 316.27,
+      "price": 312.35,
+      "net": "+0.58%",
+      "day": "-1.24%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    },
+    {
+      "_id": "53578c315b464093790f4e88",
+      "product": "CNC",
+      "name": "JUBLFOOD",
+      "qty": 1,
+      "avg": 3124.75,
+      "price": 3082.65,
+      "net": "+10.04%",
+      "day": "-1.35%",
+      "isLoss": true,
+      "userId": "1296985a34a3121a1ab88e9b"
+    }
+  ],
+  "orders": [],
+  "tickets": [],
+  "defaultFunds": {
+    "availableMargin": 100000,
+    "usedMargin": 0,
+    "openingBalance": 100000,
+    "payin": 100000
+  }
+}

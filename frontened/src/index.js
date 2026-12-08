@@ -21,7 +21,8 @@ root.render(
  <Navbar />
   <Routes>
      
-    <Route path='/'element={<Homepage/>}></Route>
+    <Route path='/' element={<Homepage />} />
+    <Route path='/home' element={<Homepage />} />
     <Route path='/signup'element={<SignUp/>}></Route>
     <Route path='/about'element={<AboutPage/>}></Route>
     <Route path='/product'element={<ProductPage/>}></Route>

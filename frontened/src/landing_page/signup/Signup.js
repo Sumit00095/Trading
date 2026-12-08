@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db } from "../../firebase";
 
 function SignUp() {
   const navigate = useNavigate();
@@ -22,13 +24,22 @@ function SignUp() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:3000/signup", user);
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        user.email,
+        user.password
+      );
+      await updateProfile(userCredential.user, { displayName: user.name });
+      await setDoc(doc(db, "users", userCredential.user.uid), {
+        name: user.name,
+        email: user.email,
+        createdAt: new Date().toISOString(),
+      });
 
-      alert(res.data.message);
-
+      alert("Account created successfully! Please log in.");
       navigate("/login");
     } catch (err) {
-      alert(err.response?.data?.message || "Signup Failed");
+      alert(err.message || "Signup Failed");
     }
   };
 

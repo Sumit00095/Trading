@@ -1,77 +1,78 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
+
 function Footer() {
-    return ( 
-       <div className='container border-top mt-5'>
-         <div className='row my-5'>
-            <div className='col'>
-                <img src='media/logo.svg' style={{width:"5s0%"}} alt='lodo'/>
-                <p> &copy; 2010-2024,Not Zerodha Ltd All rights are reserved.
-
-                </p>
-            </div>
-            <div className='col'>
-                <p> Company</p>
-
-                 <a href="">About </a><br/>
-                <a href=""> Products</a><br/>
-                <a href="">Pricing</a><br/>
-                <a href="" >Referal Program</a><br/>
-                <a href="" >Careers</a><br/>
-                <a href="" >Zerodha.tech</a><br/>
-                <a href="" >Press & media</a><br/>
-                <a href="" >Zerodha Cares</a><br/>
-
-
-
-                
-                </div>     
-            <div className='col'>
-                 <p> Support</p>
-                 
-                 <a href="">Contact </a><br/>
-                <a href=""> Support Portal</a><br/>
-               
-                <a href="" >Z-Connect blog</a><br/>
-                <a href="" >List of charges</a><br/>
-                <a href="" >Downloads &resources</a><br/>
-               
-
-
-            </div>
-            <div className='col'>
-                 <p> Account</p>
-                 
-                
-                <a href="" >Open A Account  </a><br/>
-                <a href="" > Fund Transfer </a><br/>
-                <a href="" > 60 Days challenges</a><br/>
-
-
-
-            </div>
-
-         </div>
-         <div className='mt-5 text-small text-muted'>
-         <p> Zerodha Broking ltd: Member of NSE & BSE-SEBI Registration no: INZ000031633
-            CdSl:Depository services through Zerodha securities Pvt .Ltd  MCX:46025-SEBi 
-            Registration  no:INZ00000038238 registered Address : Zerodha Broking Ltd: #navbarSupportedContent
-             </p><br/>
-               <p> Zerodha Broking ltd: Member of NSE & BSE-SEBI Registration no: INZ000031633
-            CdSl:Depository services through Zerodha securities Pvt .Ltd  MCX:46025-SEBi 
-            Registration  no:INZ00000038238 registered Address : Zerodha Broking Ltd: #navbarSupportedContent
-             </p><br/>
-               <p> Zerodha Broking ltd: Member of NSE & BSE-SEBI Registration no: INZ000031633
-            CdSl:Depository services through Zerodha securities Pvt .Ltd  MCX:46025-SEBi 
-            Registration  no:INZ00000038238 registered Address : Zerodha Broking Ltd: #navbarSupportedContent
-             </p><br/>
-               <p> Zerodha Broking ltd: Member of NSE & BSE-SEBI Registration no: INZ000031633
-            CdSl:Depository services through Zerodha securities Pvt .Ltd  MCX:46025-SEBi 
-            Registration  no:INZ00000038238 registered Address : Zerodha Broking Ltd: #navbarSupportedContent
-             </p><br/>
+  return (
+    <footer className="site-footer border-top mt-5">
+      <div className="container py-5">
+        <div className="row gy-4">
+          <div className="col-md-3">
+            <img
+              src="media/logo.svg"
+              alt="Zerodha Logo"
+              className="footer-logo mb-3"
+            />
+            <p className="footer-copy">
+              &copy; 2010 - 2026, Zerodha Broking Ltd.
+              <br />
+              All rights reserved.
+            </p>
           </div>
 
-       </div>
-     );
+          <div className="col-md-3 col-6">
+            <h6 className="footer-heading">Company</h6>
+            <ul className="footer-links">
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/product">Products</Link></li>
+              <li><Link to="/pricing">Pricing</Link></li>
+              <li><Link to="/signup">Referral programme</Link></li>
+              <li><Link to="/about">Careers</Link></li>
+              <li><Link to="/product">Zerodha.tech</Link></li>
+              <li><Link to="/about">Press &amp; media</Link></li>
+              <li><Link to="/about">Zerodha Cares (CSR)</Link></li>
+            </ul>
+          </div>
+
+          <div className="col-md-3 col-6">
+            <h6 className="footer-heading">Support</h6>
+            <ul className="footer-links">
+              <li><Link to="/support">Contact us</Link></li>
+              <li><Link to="/support">Support portal</Link></li>
+              <li><Link to="/support">Z-Connect blog</Link></li>
+              <li><Link to="/pricing">List of charges</Link></li>
+              <li><Link to="/support">Downloads &amp; resources</Link></li>
+            </ul>
+          </div>
+
+          <div className="col-md-3 col-6">
+            <h6 className="footer-heading">Account</h6>
+            <ul className="footer-links">
+              <li><Link to="/signup">Open an account</Link></li>
+              <li><Link to="/login">Fund transfer</Link></li>
+              <li><Link to="/login">60 day challenge</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-disclaimer mt-5 pt-4 border-top">
+          <p>
+            Zerodha Broking Ltd.: Member of NSE, BSE &amp; MCX – SEBI
+            Registration no.: INZ000031633. CDSL/NSDL: Depository services
+            through Zerodha Broking Ltd. – SEBI Registration no.:
+            IN-DP-431-2019. Commodity Trading through Zerodha Commodities Pvt.
+            Ltd. MCX: 46025; NSE-50001 – SEBI Registration no.: INZ000038238.
+            Registered Address: Zerodha Broking Ltd., #153/154, 4th Cross,
+            Dollars Colony, Opp. Clarence Public School, J.P Nagar 4th Phase,
+            Bengaluru - 560078, Karnataka, India.
+          </p>
+          <p>
+            Investments in securities market are subject to market risks; read
+            all the related documents carefully before investing.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

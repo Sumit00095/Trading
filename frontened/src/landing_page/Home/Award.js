@@ -6,7 +6,7 @@ function Award() {
 
             <div className='col-6'>
 
-             <img src='media/largestBroker.svg '  alt='brokerage'/>
+             <img src='/media/largestBroker.svg' alt='brokerage'/>
             </div>
 
              <div className='col-6' mt-5>
